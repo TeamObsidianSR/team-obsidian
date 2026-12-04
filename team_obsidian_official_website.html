@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Obsidian | STEM Racing Hong Kong 2027</title>
+  <meta name="description" content="Team Obsidian - Hong Kong Student STEM Racing Team competing in STEM Racing Hong Kong 2027." />
+  
+  <!-- 載入 Tailwind CSS（負責網頁排版與響應式設計，無需修改） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 載入 Google Fonts 字體（Inter + JetBrains Mono 工程數據字體 + Noto Sans TC 繁體中文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#070709',
+              900: '#0c0c10',
+              800: '#13131a',
+              700: '#1c1c26',
+            },
+            accent: {
+              crimson: '#ff2a5f',
+              cyan: '#00e5ff',
+              violet: '#8b5cf6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 自訂背景網格與黑曜石金屬光澤特效 */
+    body {
+      background-color: #070709;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    .telemetry-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .obsidian-card {
+      background: linear-gradient(145deg, rgba(22, 22, 30, 0.9), rgba(12, 12, 16, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .obsidian-card:hover {
+      border-color: rgba(0, 229, 255, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px -10px rgba(0, 229, 255, 0.12);
+    }
+    .glow-text {
+      text-shadow: 0 0 30px rgba(255, 42, 95, 0.35);
+    }
+  </style>
+</head>
+<body class="telemetry-grid antialiased selection:bg-accent-crimson selection:text-white">
+
+  <!-- =====================================================================
+       1. 頂部導航欄 (Navigation Bar)
+       ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian-950/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- 團隊 Logo 與名稱 -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-accent-crimson via-accent-violet to-accent-cyan p-[1.5px]">
+            <div class="w-full h-full bg-obsidian-950 rounded-[7px] flex items-center justify-center">
+              <!-- 黑曜石幾何標誌 SVG -->
+              <svg class="w-5 h-5 text-white group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5 12 2"></polygon>
+                <line x1="12" y1="2" x2="12" y2="21"></line>
+                <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="font-black tracking-wider text-lg sm:text-xl text-white">OBSIDIAN</span>
+            <span class="hidden sm:inline-block ml-2 text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-accent-cyan border border-accent-cyan/30">HK 2027</span>
+          </div>
+        </a>
+
+        <!-- 桌面版導航連結 -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+          <a href="#about" class="hover:text-white transition-colors">關於我們 About</a>
+          <a href="#car" class="hover:text-white transition-colors">戰車研發 Car</a>
+          <a href="#team" class="hover:text-white transition-colors">核心團隊 Team</a>
+          <a href="#sponsors" class="hover:text-white transition-colors">贊助夥伴 Sponsors</a>
+          <a href="#contact" class="px-4 py-2 rounded-lg bg-accent-crimson hover:bg-rose-600 text-white font-semibold transition-all shadow-lg shadow-accent-crimson/20">
+            聯絡我們 Contact
+          </a>
+        </nav>
+
+        <!-- 手機版選單按鈕 -->
+        <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版展開選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">關於我們 About</a>
+      <a href="#car" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">戰車研發 Engineering</a>
+      <a href="#team" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">核心團隊 Roster</a>
+      <a href="#sponsors" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5">贊助夥伴 Sponsors</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-accent-crimson hover:bg-white/5">聯絡我們 Contact</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. 主視覺區塊 (Hero Section)
+       【修改教學】：可以喺下面改大標題、口號同成立日期
+       ===================================================================== -->
+  <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-36 overflow-hidden">
+    <!-- 背景光暈裝飾 -->
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[500px] sm:w-[750px] h-[350px] bg-gradient-to-r from-accent-crimson/20 via-accent-violet/15 to-accent-cyan/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- 成立日期標籤 -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-mono text-gray-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent-cyan animate-pulse"></span>
+        <span>EST. JULY 1, 2026 • HONG KONG</span>
+      </div>
+
+      <!-- 主標題 -->
+      <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white mb-4 glow-text">
+        TEAM <span class="bg-gradient-to-r from-white via-gray-200 to-gray-500 bg-clip-text text-transparent">OBSIDIAN</span>
+      </h1>
+
+      <!-- 賽事副標題 -->
+      <p class="font-mono text-sm sm:text-lg tracking-[0.2em] text-accent-crimson font-bold uppercase mb-6">
+        STEM RACING HONG KONG 2027
+      </p>
+
+      <!-- 團隊口號（中英對照） -->
+      <p class="max-w-2xl mx-auto text-base sm:text-xl text-gray-300 leading-relaxed mb-3">
+        Precision Aerodynamics. Relentless Engineering. Built for Speed.
+      </p>
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-gray-400 mb-10">
+        極致空氣動力學與精密工程設計——為速度而生的香港學生創科賽車隊。
+      </p>
+
+      <!-- 行動按鈕 -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#car" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-obsidian-950 font-bold hover:bg-gray-200 transition-all flex items-center justify-center gap-2 shadow-xl">
+          <span>探索戰車設計 Explore Car</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </a>
+        <a href="#sponsors" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-white font-semibold border border-white/15 transition-all">
+          成為贊助夥伴 Partner With Us
+        </a>
+      </div>
+
+      <!-- 關鍵數據看板 (Telemetry Bar) -->
+      <div class="mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="obsidian-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="font-mono text-xs text-gray-400 uppercase mb-1">Target Event</div>
+          <div class="text-lg sm:text-xl font-bold text-white">HK 2027</div>
+        </div>
+        <div class="obsidian-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="font-mono text-xs text-gray-400 uppercase mb-1">Focus</div>
+          <div class="text-lg sm:text-xl font-bold text-accent-cyan">Aero & CAD</div>
+        </div>
+        <div class="obsidian-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="font-mono text-xs text-gray-400 uppercase mb-1">Track Length</div>
+          <div class="text-lg sm:text-xl font-bold text-white font-mono">20.00 M</div>
+        </div>
+        <div class="obsidian-card rounded-2xl p-4 sm:p-5 text-center">
+          <div class="font-mono text-xs text-gray-400 uppercase mb-1">Mindset</div>
+          <div class="text-lg sm:text-xl font-bold text-accent-crimson">100% Grit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. 關於我們 (About Us)
+       【修改教學】：直接修改下方 <p> 標籤內的文字即可更新團隊介紹
+       ===================================================================== -->
+  <section id="about" class="py-20 sm:py-28 border-t border-white/5 bg-obsidian-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-block font-mono text-xs tracking-widest text-accent-cyan uppercase">01 // ABOUT TEAM OBSIDIAN</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Forged Under Pressure.<br/>
+            <span class="text-gray-400">以黑曜石之名，鑄造賽道速度。</span>
+          </h2>
+          <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
+            <strong>Team Obsidian</strong> 成立於 2026 年 7 月 1 日，是一支致力於出戰 <strong>STEM Racing Hong Kong 2027</strong> 的香港學生工程車隊。正如黑曜石在極端高溫與冷卻中淬鍊而成，我們相信每一毫秒的突破，都源自無數次風洞數據模擬（CFD）、3D 建模（CAD）與團隊緊密協作。
+          </p>
+          <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+            除了賽車製造與空氣動力學研發，我們亦全面管理品牌設計、企業營運與商業贊助，將工程技術與實戰商業思維結合，全力衝擊 2027 年度賽事最高榮譽。
+          </p>
+        </div>
+
+        <!-- 右側三大核心支柱 -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="obsidian-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-accent-crimson/15 text-accent-crimson flex items-center justify-center font-mono font-bold mb-4">01</div>
+            <h3 class="text-lg font-bold text-white mb-2">CAD & CFD 迭代研發</h3>
+            <p class="text-sm text-gray-400">透過流體力學模擬反覆測試氣流走向，將車身空氣阻力降至最低。</p>
+          </div>
+          <div class="obsidian-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-accent-cyan/15 text-accent-cyan flex items-center justify-center font-mono font-bold mb-4">02</div>
+            <h3 class="text-lg font-bold text-white mb-2">精密製造與配重</h3>
+            <p class="text-sm text-gray-400">嚴格控制賽車總重量與重心分佈，確保起步瞬間爆發最強加速度。</p>
+          </div>
+          <div class="obsidian-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-accent-violet/15 text-accent-violet flex items-center justify-center font-mono font-bold mb-4">03</div>
+            <h3 class="text-lg font-bold text-white mb-2">品牌與企業管理</h3>
+            <p class="text-sm text-gray-400">建立專業團隊視覺識別、營運規劃與財務預算，展現全方位競爭力。</p>
+          </div>
+          <div class="obsidian-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-mono font-bold mb-4">04</div>
+            <h3 class="text-lg font-bold text-white mb-2">業界夥伴協作</h3>
+            <p class="text-sm text-gray-400">與本地企業及技術顧問緊密合作，將現實工程資源引入校園創科。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. 戰車研發與工程進化 (Engineering & Car Development)
+       【修改教學】：日後如果戰車有新改動（例如輪胎、軸承），可以複製一張卡片修改
+       ===================================================================== -->
+  <section id="car" class="py-20 sm:py-28 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="font-mono text-xs tracking-widest text-accent-crimson uppercase mb-2">02 // ENGINEERING & AERODYNAMICS</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">戰車研發與技術突破</h2>
+        <p class="text-gray-400 text-sm sm:text-base">
+          針對賽例規範與高速氣流表現，我們對戰車進行了多項關鍵空氣動力學與結構優化。
+        </p>
+      </div>
+
+      <!-- 戰車工程亮點三張卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- 技術重點 1：車頭大三角形流線設計 -->
+        <div class="obsidian-card rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-accent-cyan/10 border-b border-l border-accent-cyan/30 rounded-bl-xl font-mono text-xs text-accent-cyan">
+            AERO-FRONT
+          </div>
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-accent-cyan">
+              <!-- 流線三角圖示 -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">流線型大三角車頭設計</h3>
+            <p class="font-mono text-xs text-gray-400 mb-4">Streamlined Large-Triangle Front Profile</p>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              重新設計車頭前緣幾何輪廓，採用大角度三角形流線導流面，有效引導迎面氣流順暢分流至車身兩側，大幅減少車頭正面風阻（Form Drag）與亂流產生。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-gray-400">
+            <span>STATUS: CFD VERIFIED</span>
+            <span class="text-accent-cyan">DRAG REDUCTION</span>
+          </div>
+        </div>
+
+        <!-- 技術重點 2：尾翼長度優化 -->
+        <div class="obsidian-card rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-accent-crimson/10 border-b border-l border-accent-crimson/30 rounded-bl-xl font-mono text-xs text-accent-crimson">
+            AERO-REAR
+          </div>
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-accent-crimson">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">低風阻短尾翼結構優化</h3>
+            <p class="font-mono text-xs text-gray-400 mb-4">Optimized Short-Span Rear Wing</p>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              精準縮短尾翼翼展長度並微調攻角，在完全符合 STEM Racing 賽事技術規例的前提下，消除尾部不必要的誘導阻力與渦流拖曳，提升尾段極速表現。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-gray-400">
+            <span>STATUS: RULE COMPLIANT</span>
+            <span class="text-accent-crimson">WAKE CONTROL</span>
+          </div>
+        </div>
+
+        <!-- 技術重點 3：配重材質與重心調校 -->
+        <div class="obsidian-card rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-accent-violet/10 border-b border-l border-accent-violet/30 rounded-bl-xl font-mono text-xs text-accent-violet">
+            MASS-BALANCE
+          </div>
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-accent-violet">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">高密度配重材質與重心調校</h3>
+            <p class="font-mono text-xs text-gray-400 mb-4">Ballast Selection & Center of Gravity</p>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              針對輕量化車身進行多種高密度金屬配重材質測試，將戰車總質量精準鎖定於賽例最低限值邊緣，並把重心（CoG）調校至最佳位置以保持高速行駛穩定性。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-gray-400">
+            <span>STATUS: IN TESTING</span>
+            <span class="text-accent-violet">OPTIMAL COG</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. 核心團隊成員 (Team Roster)
+       【修改教學】：
+       你同隊友可以隨時喺呢度修改成員姓名、英文名、職位同簡介！
+       如果想增加隊員，只要複製由 <!-- 隊員卡片開始 --> 到 <!-- 隊員卡片結束 --> 嘅整段貼上即可。
+       ===================================================================== -->
+  <section id="team" class="py-20 sm:py-28 border-t border-white/5 bg-obsidian-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="font-mono text-xs tracking-widest text-accent-cyan uppercase mb-2">03 // TEAM ROSTER</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">核心團隊成員</h2>
+        <p class="text-gray-400 text-sm sm:text-base">
+          各司其職、緊密協作的跨領域學生團隊。（可隨時於 GitHub 更新成員名單與職責）
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- 隊員卡片 1 開始（喺呢度改名同職位） -->
+        <div class="obsidian-card rounded-2xl p-6 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-accent-crimson to-accent-violet p-[2px] mb-4">
+            <div class="w-full h-full rounded-full bg-obsidian-900 flex items-center justify-center font-mono text-xl font-bold text-white">
+              PM
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-white">項目經理 (請填寫姓名)</h3>
+          <p class="font-mono text-xs text-accent-crimson uppercase tracking-wider mt-1 mb-3">Project Manager</p>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            負責統籌團隊進度、賽事時間表管理、跨部門協調及整體策略規劃。
+          </p>
+        </div>
+        <!-- 隊員卡片 1 結束 -->
+
+        <!-- 隊員卡片 2 開始（喺呢度改名同職位） -->
+        <div class="obsidian-card rounded-2xl p-6 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-accent-cyan to-blue-600 p-[2px] mb-4">
+            <div class="w-full h-full rounded-full bg-obsidian-900 flex items-center justify-center font-mono text-xl font-bold text-white">
+              ENG
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-white">設計與製造工程師 (請填寫姓名)</h3>
+          <p class="font-mono text-xs text-accent-cyan uppercase tracking-wider mt-1 mb-3">Design & Manufacturing</p>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            主導戰車 3D CAD 建模、CFD 風洞測試、尾翼與車頭流線結構優化。
+          </p>
+        </div>
+        <!-- 隊員卡片 2 結束 -->
+
+        <!-- 隊員卡片 3 開始（喺呢度改名同職位） -->
+        <div class="obsidian-card rounded-2xl p-6 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-accent-violet to-fuchsia-600 p-[2px] mb-4">
+            <div class="w-full h-full rounded-full bg-obsidian-900 flex items-center justify-center font-mono text-xl font-bold text-white">
+              BIZ
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-white">企業與贊助經理 (請填寫姓名)</h3>
+          <p class="font-mono text-xs text-accent-violet uppercase tracking-wider mt-1 mb-3">Enterprise & Sponsorship</p>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            負責商業計劃書撰寫、企業贊助洽談、財務預算與合作夥伴關係維護。
+          </p>
+        </div>
+        <!-- 隊員卡片 3 結束 -->
+
+        <!-- 隊員卡片 4 開始（喺呢度改名同職位） -->
+        <div class="obsidian-card rounded-2xl p-6 text-center">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-emerald-400 to-teal-600 p-[2px] mb-4">
+            <div class="w-full h-full rounded-full bg-obsidian-900 flex items-center justify-center font-mono text-xl font-bold text-white">
+              GFX
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-white">視覺與媒體設計師 (請填寫姓名)</h3>
+          <p class="font-mono text-xs text-emerald-400 uppercase tracking-wider mt-1 mb-3">Graphic & Media Design</p>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            負責團隊視覺識別（VI）、戰車塗裝設計、展區（Pit Display）及社交媒體內容。
+          </p>
+        </div>
+        <!-- 隊員卡片 4 結束 -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. 贊助商與合作夥伴 (Sponsors & Partners)
+       【修改教學】：日後有新贊助商，可以將下方「虛位以待」嘅卡片改成新贊助商名稱同 Logo！
+       ===================================================================== -->
+  <section id="sponsors" class="py-20 sm:py-28 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="font-mono text-xs tracking-widest text-accent-crimson uppercase mb-2">04 // SPONSORS & PARTNERS</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">贊助商與合作夥伴</h2>
+        <p class="text-gray-400 text-sm sm:text-base">
+          衷心感謝支持香港學生工程夢想的企業夥伴。我們亦歡迎更多機構加入成為 2027 賽季贊助商！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        
+        <!-- 贊助商 1：回家易 Ebackhome（已確認贊助商） -->
+        <div class="obsidian-card rounded-2xl p-8 flex flex-col items-center justify-center text-center border-accent-cyan/40 relative">
+          <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-accent-cyan/15 text-accent-cyan font-mono text-[11px] font-bold">
+            OFFICIAL PARTNER
+          </span>
+          <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          </div>
+          <h3 class="text-2xl font-black text-white tracking-wide">回家易</h3>
+          <p class="font-mono text-sm text-accent-cyan font-semibold mt-1 mb-3">Ebackhome</p>
+          <p class="text-xs text-gray-400">
+            Team Obsidian 官方合作贊助夥伴，全力支持團隊出戰 STEM Racing Hong Kong 2027。
+          </p>
+        </div>
+
+        <!-- 贊助商招募欄位 2（日後可修改為新贊助商） -->
+        <a href="#contact" class="rounded-2xl p-8 border border-dashed border-white/20 hover:border-accent-crimson/60 bg-white/[0.02] hover:bg-white/[0.04] transition-all flex flex-col items-center justify-center text-center group">
+          <div class="w-12 h-12 rounded-full bg-white/5 group-hover:bg-accent-crimson/20 flex items-center justify-center text-gray-400 group-hover:text-accent-crimson mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <h4 class="text-base font-bold text-gray-200 group-hover:text-white">成為贊助夥伴</h4>
+          <p class="font-mono text-xs text-gray-500 mt-1">SPONSOR SLOT AVAILABLE</p>
+          <p class="text-xs text-gray-400 mt-3">歡迎資金贊助、3D 打印或精密加工支援</p>
+        </a>
+
+        <!-- 贊助商招募欄位 3（日後可修改為新贊助商） -->
+        <a href="#contact" class="rounded-2xl p-8 border border-dashed border-white/20 hover:border-accent-crimson/60 bg-white/[0.02] hover:bg-white/[0.04] transition-all flex flex-col items-center justify-center text-center group">
+          <div class="w-12 h-12 rounded-full bg-white/5 group-hover:bg-accent-crimson/20 flex items-center justify-center text-gray-400 group-hover:text-accent-crimson mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <h4 class="text-base font-bold text-gray-200 group-hover:text-white">技術及媒體合作</h4>
+          <p class="font-mono text-xs text-gray-500 mt-1">PARTNER SLOT AVAILABLE</p>
+          <p class="text-xs text-gray-400 mt-3">查詢贊助計劃書 (Sponsorship Prospectus)</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. 聯絡我們 (Contact & Footer)
+       【修改教學】：喺下面將 teamobsidian.hk@gmail.com 換成你哋真實嘅 Gmail 即可！
+       ===================================================================== -->
+  <section id="contact" class="py-20 sm:py-24 border-t border-white/10 bg-obsidian-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="font-mono text-xs tracking-widest text-accent-cyan uppercase mb-2">05 // GET IN TOUCH</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">聯絡 Team Obsidian</h2>
+      <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto mb-10">
+        無論是商業贊助查詢、技術指導交流，還是媒體採訪，歡迎隨時透過電郵或社交媒體與我們聯絡！
+      </p>
+
+      <!-- 電郵互動卡片（支援一鍵複製電郵地址） -->
+      <div class="obsidian-card rounded-2xl p-6 sm:p-8 max-w-xl mx-auto mb-12">
+        <div class="text-xs font-mono text-gray-400 uppercase mb-2">Official Team Email</div>
+        <!-- 【修改教學】：喺下面修改你哋嘅 Gmail 地址 -->
+        <div id="team-email" class="text-lg sm:text-2xl font-mono font-bold text-white break-all mb-6">
+          teamobsidian.hk@gmail.com
+        </div>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="mailto:teamobsidian.hk@gmail.com" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-accent-crimson hover:bg-rose-600 text-white font-semibold transition-all flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <span>發送電郵 Send Email</span>
+          </a>
+          <button onclick="copyEmail()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 font-semibold transition-all flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            <span id="copy-btn-text">複製電郵地址</span>
+          </button>
+        </div>
+        <!-- 複製成功提示訊息 -->
+        <p id="copy-toast" class="hidden mt-3 text-xs font-mono text-accent-cyan">✓ 已成功複製電郵地址到剪貼簿！</p>
+      </div>
+
+      <!-- 頁尾版權與社交媒體 -->
+      <footer class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <div class="font-mono">
+          © 2026–2027 TEAM OBSIDIAN HONG KONG. ALL RIGHTS RESERVED.
+        </div>
+        <div class="flex items-center gap-6">
+          <!-- 【修改教學】：可以喺 href="#" 貼上你哋 Instagram 網址 -->
+          <a href="#" class="hover:text-white transition-colors font-mono">INSTAGRAM</a>
+          <a href="#home" class="hover:text-white transition-colors font-mono">BACK TO TOP ↑</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 互動功能腳本（手機選單開關 ＋ 一鍵複製電郵） -->
+  <script>
+    // 手機版漢堡選單控制
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+    // 一鍵複製電郵地址功能（相容所有瀏覽器與 iframe）
+    function copyEmail() {
+      const emailText = document.getElementById('team-email').innerText.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        const btnText = document.getElementById('copy-btn-text');
+        toast.classList.remove('hidden');
+        btnText.innerText = '已複製！';
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          btnText.innerText = '複製電郵地址';
+        }, 3000);
+      } catch (err) {
+        console.error('複製失敗:', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
